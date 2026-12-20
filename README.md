@@ -6,21 +6,21 @@
 
 > Out of office until Monday: I am legally a houseplant now. Please water me with silence — urgent emails can photosynthesize on their own.
 
-A make.fun entry for **The Funniest One-Line Out-of-Office Auto-Reply** (slug `u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d`).
+Entry for the make.fun bounty **The Funniest One-Line Out-of-Office Auto-Reply** (`u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d`).
 
 ## How it works
 
-`main.py` (Python 3, standard library only) holds the auto-reply as a string constant, validates it — 1–200 characters, single line, not only whitespace — and writes it deterministically to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`).
+`main.py` is a dependency-free Python 3 script. It keeps the auto-reply in one constant, checks that it is a single non-blank line of 1–200 characters, writes it to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`), then reads the file back to confirm the contents match exactly — no trailing newline, same bytes on every run.
 
-## How to run
+## Run it
 
 ```sh
 python3 main.py
 ```
 
-Or with a custom output directory:
+To choose where `entry.txt` lands:
 
 ```sh
-MAKEFUN_OUTPUT_DIR=/tmp/out-of-office-out python3 main.py
-cat /tmp/out-of-office-out/entry.txt
+MAKEFUN_OUTPUT_DIR=/tmp/ooo-out python3 main.py
+cat /tmp/ooo-out/entry.txt
 ```
